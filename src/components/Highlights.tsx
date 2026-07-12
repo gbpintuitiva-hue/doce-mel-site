@@ -1,0 +1,71 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
+import { highlights } from '@/data/constants'
+
+export default function Highlights() {
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Título */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
+            Destaques
+            {' '}
+            <span className="bg-gradient-gold bg-clip-text text-transparent">
+              Especiais
+            </span>
+          </h2>
+        </motion.div>
+
+        {/* Grid de Destaques */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {highlights.map((highlight, index) => (
+            <motion.div
+              key={highlight.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              whileHover={{ y: -15 }}
+              className="group relative h-80 rounded-2xl overflow-hidden cursor-pointer"
+            >
+              {/* Imagem de Fundo */}
+              <div className="absolute inset-0 bg-gradient-to-br from-gold/40 to-honey/30 group-hover:from-gold/60 group-hover:to-honey/50 transition-all duration-300" />
+
+              {/* Conteúdo */}
+              <div className="relative z-10 h-full flex flex-col justify-end p-8 text-white">
+                {/* Sobreposição Gradiente */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                {/* Texto */}
+                <div className="relative z-20">
+                  <h3 className="text-3xl font-bold mb-2 group-hover:text-gold transition-colors">
+                    {highlight.title}
+                  </h3>
+                  <p className="text-gray-200 mb-4 group-hover:text-white transition-colors">
+                    {highlight.description}
+                  </p>
+
+                  {/* Botão */}
+                  <motion.button
+                    whileHover={{ x: 5 }}
+                    className="flex items-center gap-2 text-gold font-bold hover:text-honey transition-colors"
+                  >
+                    {highlight.cta}
+                    <ArrowRight size={20} />
+                  </motion.button>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
