@@ -1,6 +1,11 @@
 # 🐝 Doce Mel - Panificadora & Confeitaria Premium
 
-Website moderno e premium para a Panificadora e Confeitaria Doce Mel, desenvolvido com Next.js 14 e tecnologias modernas.
+[![Vercel](https://img.shields.io/badge/deploy-vercel-000000?style=flat&logo=vercel)](https://doce-mel-site.vercel.app) [![License](https://img.shields.io/badge/license-Proprietary-orange)]()
+
+Website moderno e premium para a Panificadora e Confeitaria Doce Mel, desenvolvido com Next.js 14, TypeScript, Tailwind CSS e otimizado para PWA.
+
+**Demo (produção):** https://doce-mel-site.vercel.app
+
 
 ## ✨ Características
 
